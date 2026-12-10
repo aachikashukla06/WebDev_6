@@ -1,6 +1,6 @@
 import React from "react";
-import Information from "./settings/customerInformation/Index";
-import AddressBook from "./settings/coreDetails/Index";
+import Information from "./settings/customeInformation/index";
+import AddressBook from "./settings/coreDetails/index";
 
 const CustomerSetting = () => {
   return (
