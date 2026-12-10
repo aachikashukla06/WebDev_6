@@ -1,0 +1,58 @@
+[build]
+  command = "npm ci --prefix ../server --omit=dev && npm run build"
+  publish = "dist"
+
+[[redirects]]
+  from = "/contact"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/login"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/register"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/register/*"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/customer-dashboard"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/restaurant-dashboard"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/rider-dashboard"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/admin-dashboard"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/test"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/order-now"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/restaurant-details/*"
+  to = "/index.html"
+  status = 200
