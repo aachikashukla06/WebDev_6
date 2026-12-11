@@ -1,27 +1,28 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import api from "../config/api.Config.js";
+import api from "../config/api.config.js";
 import toast from "react-hot-toast";
 import Loader from "../components/Loader";
 import NoDataFound from "../components/NoDataFound";
 import defaultRestaurantImage from "../assets/Samplerestaurant.jpg";
+import { DEMO_RESTAURANTS } from "../data/demoRestaurants.js";
 
 const OrderNow = () => {
   const navigate = useNavigate();
   const [restaurants, setRestaurants] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
-//   const [selectedRestaurant, setSelectedRestaurant] = useState(null);
 
   const fetchRestaurants = async () => {
     try {
       setIsLoading(true);
       const response = await api.get("/public/restaurants");
-      setRestaurants(response.data.data);
+      setRestaurants([...(response.data.data || []), ...DEMO_RESTAURANTS]);
     } catch (error) {
       toast.error(
         error.response?.data?.message ||
-          "Unknown error occurred during fetching restaurants. Please try again.",
+          "Could not load live restaurants. Showing our featured demo restaurants.",
       );
+      setRestaurants(DEMO_RESTAURANTS);
     } finally {
       setIsLoading(false);
     }
@@ -53,7 +54,7 @@ const OrderNow = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {restaurants.map((restaurant) => (
               <div
-                key={restaurant.id}
+                key={restaurant._id}
                 className="border border-(--color-base-300) rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-shadow duration-300 cursor-pointer"
                 onClick={() => {
                   handleRestaurant(restaurant);

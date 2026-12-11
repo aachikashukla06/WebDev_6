@@ -13,6 +13,7 @@ import RestaurantContact from "../components/publicRestaurantDetails/RestaurantC
 import RestaurantSocialLinks from "../components/publicRestaurantDetails/RestaurantSocialLinks";
 import RestaurantMenu from "../components/publicRestaurantDetails/RestaurantMenu";
 import { useCart } from "../context/CartContext";
+import { DEMO_RESTAURANT_DETAILS } from "../data/demoRestaurants.js";
 
 const RestaurantDetailsPage = () => {
   const { cart, totalItems, totalPrice, clearCart } = useCart();
@@ -23,11 +24,18 @@ const RestaurantDetailsPage = () => {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
+    const demoDetails = DEMO_RESTAURANT_DETAILS[restaurantId];
+    if (demoDetails) {
+      setDetails(demoDetails);
+      setIsLoading(false);
+      return;
+    }
+
     const fetchDetails = async () => {
       try {
         setIsLoading(true);
         const res = await api.get(`/public/restaurant-detail/${restaurantId}`);
-        setDetails(res.data.data);
+        setDetails(res.data.data || null);
       } catch (error) {
         toast.error(
           error.response?.data?.message ||

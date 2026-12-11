@@ -11,6 +11,7 @@ import {
 import CarouselComponent from "../components/CarouselComponent";
 import { useAuth } from "../context/AuthContext";
 import api from "../config/api.config.js";
+import { DEMO_RESTAURANTS } from "../data/demoRestaurants.js";
 
 const Home = () => {
   const navigate = useNavigate();
@@ -29,40 +30,63 @@ const Home = () => {
     { id: "others", label: "Others", icon: MdLunchDining },
   ];
 
-  // Load restaurants from API
+  const formatDemoRestaurants = () =>
+    DEMO_RESTAURANTS.map((restaurant) => ({
+      id: restaurant._id,
+      name: restaurant.restaurantName,
+      description: restaurant.description,
+      rating: restaurant.averageRating,
+      numReviews: 0,
+      image: restaurant.coverImage.url,
+      cuisines: restaurant.cuisineTypes,
+      geolocation: restaurant.geoLocation,
+      city: restaurant.city,
+      address: restaurant.address,
+      openingHours: restaurant.servingHours.openingTime,
+      closingHours: restaurant.servingHours.closingTime,
+    }));
+
+  // Load restaurants from API and include curated frontend demos.
   useEffect(() => {
     const loadRestaurants = async () => {
       try {
         setLoading(true);
-        const response = await api.get("/public/restau");
+        const response = await api.get("/public/restaurants");
 
-        // Map API response to match component's expected format
-        const formattedRestaurants = response.data.data.map((restaurant) => ({
-          id: restaurant._id,
-          name: restaurant.restaurantName,
-          description:
-            restaurant.description ||
-            `${restaurant.cuisineType} cuisine in ${restaurant.city}`,
-          rating: restaurant.rating || 0,
-          numReviews: restaurant.numReviews || 0,
-          image:
-            restaurant.images?.[0]?.URL ||
-            "https://placehold.co/300x200?text=Restaurant",
-          cuisines: restaurant.cuisineType,
-          geolocation: restaurant.geolocation,
-          city: restaurant.city,
-          address: restaurant.address,
-          openingHours: restaurant.openingHours,
-          closingHours: restaurant.closingHours,
-        }));
+        const formattedRestaurants = (response.data.data || []).map((restaurant) => {
+          const cuisines = Array.isArray(restaurant.cuisineTypes)
+            ? restaurant.cuisineTypes
+            : [];
 
-        setRestaurants(formattedRestaurants);
-        setFilteredRestaurants(formattedRestaurants);
+          return {
+            id: restaurant._id,
+            name: restaurant.restaurantName,
+            description:
+              restaurant.description ||
+              `${cuisines.join(", ")} cuisine in ${restaurant.city || "your area"}`,
+            rating: restaurant.averageRating || 0,
+            numReviews: 0,
+            image:
+              restaurant.restaurantImage?.[0]?.url ||
+              restaurant.coverImage?.url ||
+              "https://placehold.co/300x200?text=Restaurant",
+            cuisines,
+            geolocation: restaurant.geoLocation,
+            city: restaurant.city || "",
+            address: restaurant.address || "",
+            openingHours: restaurant.servingHours?.openingTime || "",
+            closingHours: restaurant.servingHours?.closingTime || "",
+          };
+        });
+        const allRestaurants = [...formattedRestaurants, ...formatDemoRestaurants()];
+
+        setRestaurants(allRestaurants);
+        setFilteredRestaurants(allRestaurants);
       } catch (error) {
         console.error("Error loading restaurants:", error);
-        // Fallback to empty state on error
-        setRestaurants([]);
-        setFilteredRestaurants([]);
+        const demoRestaurants = formatDemoRestaurants();
+        setRestaurants(demoRestaurants);
+        setFilteredRestaurants(demoRestaurants);
       } finally {
         setLoading(false);
       }
@@ -192,7 +216,7 @@ const Home = () => {
               {filteredRestaurants.map((restaurant) => (
                 <div
                   key={restaurant.id}
-                  onClick={() => navigate(`/restaurant-menu/${restaurant.id}`)}
+                  onClick={() => navigate(`/restaurant-details/${restaurant.id}`)}
                   className="flex flex-col bg-(--color-base-100) rounded-xl overflow-hidden shadow-md hover:shadow-xl transition cursor-pointer transform hover:scale-105"
                 >
                   {/* Restaurant Image */}
@@ -219,7 +243,7 @@ const Home = () => {
 
                     {/* Cuisines */}
                     <div className="flex flex-wrap gap-2 mb-3">
-                      {restaurant.cuisines.split(",").map((cuisine, idx) => (
+                      {restaurant.cuisines.map((cuisine, idx) => (
                         <span
                           key={idx}
                           className="text-xs bg-(--color-base-300) text-(--color-base-content) px-2 py-1 rounded capitalize"
@@ -234,7 +258,7 @@ const Home = () => {
                       <button
                         onClick={(e) => {
                           e.stopPropagation();
-                          navigate(`/restaurant-menu/${restaurant.id}`);
+                          navigate(`/restaurant-details/${restaurant.id}`);
                         }}
                         className="w-full bg-(--color-primary) text-(--color-primary-content) px-4 py-2 rounded-lg font-semibold hover:opacity-90 transition"
                       >
@@ -442,6 +466,7 @@ const Home = () => {
           </div>
         </div>
       </section>
+
 
       {/* CTA Section */}
       <section className="bg-(--color-primary) text-(--color-primary-content) py-12 md:py-16">
