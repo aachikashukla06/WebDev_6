@@ -1,10 +1,10 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { useAuth } from "../../context/AuthContext";
-import api from "../../config/ApiConfig";
+import api from "../../config/api.config.js";
 import toast from "react-hot-toast";
 import PasswordChangeModal from "../commonModals/PasswordChangeModal";
-import Information from "./settings/riderInformation/Index";
-import CoreDetails from "./settings/coreDetails/Index";
+import Information from "./settings/riderInformation/index.jsx";
+import CoreDetails from "./settings/coreDetails/index.jsx";
 import RiderPhotos from "./settings/RiderPhotos";
 
 const RiderSetting = () => {

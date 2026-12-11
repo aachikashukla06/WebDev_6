@@ -14,6 +14,7 @@ import AdminDashboard from "./pages/dashboard/AdminDashboard";
 import Test from "./pages/Test";
 import OrderNow from "./pages/OrderNow";
 import RestaurantDetailsPage from "./pages/RestaurantDetailsPage";
+import Cart from "./components/Cart";
 
 const App = () => {
   return (
@@ -33,6 +34,7 @@ const App = () => {
         <Route path="/admin-dashboard" element={<AdminDashboard />} />
         <Route path="/test" element={<Test />} />
         <Route path="/order-now" element={<OrderNow />} />
+        <Route path="/cart" element={<Cart />} />
         <Route
           path="/restaurant-details/:restaurantId"
           element={<RestaurantDetailsPage />}

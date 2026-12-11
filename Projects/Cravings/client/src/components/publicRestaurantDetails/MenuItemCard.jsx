@@ -12,24 +12,25 @@ import { useCart } from "../../context/CartContext";
 import { useAuth } from "../../context/AuthContext";
 
 const MenuItemCard = ({ item, restaurantId, restaurantName }) => {
-  const { isLogin, user, role } = useAuth();
+  const { isLogin, role } = useAuth();
   const { addItem, increaseItem, decreaseItem, getItemQuantity, replaceCart } =
     useCart();
   const [showConflictModal, setShowConflictModal] = useState(false);
 
   const isUnavailable = item.status === "unavailable";
-  const itemCount =
-    isLogin && user && role === "customer" ? getItemQuantity(item._id) : 0;
+  const itemCount = getItemQuantity(item._id);
 
   const handleAdd = () => {
-    if (!isLogin || !user || role !== "customer") {
-      toast.error("Please log as Customer to add items to your cart.");
+    if (isLogin && role !== "customer") {
+      toast.error("Please log in as a customer to add items to your cart.");
       return;
     }
     if (isUnavailable) return;
     const result = addItem(item, restaurantId, restaurantName);
     if (result === "different_restaurant") {
       setShowConflictModal(true);
+    } else {
+      toast.success(`${item.itemName} added to cart`);
     }
   };
 

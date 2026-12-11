@@ -31,6 +31,15 @@ const Cart = () => {
   } = useCart();
   const { isLogin, role, user } = useAuth();
   const navigate = useNavigate();
+  const gstAmount = Math.round(totalPrice * 0.05 * 100) / 100;
+  const platformFee = 5;
+  const convenienceFee = 5;
+  const deliveryFee = 0;
+  const grandTotal =
+    Math.round(
+      (totalPrice + gstAmount + platformFee + convenienceFee + deliveryFee) *
+        100,
+    ) / 100;
 
   const loadRazorpayScript = () => {
     return new Promise((resolve) => {
@@ -298,18 +307,32 @@ const Cart = () => {
 
             <div className="space-y-2 text-sm mb-4">
               <div className="flex justify-between text-(--color-secondary)">
-                <span>Items ({totalItems})</span>
+                <span>Item total ({totalItems} items)</span>
                 <span>₹{totalPrice.toFixed(2)}</span>
               </div>
               <div className="flex justify-between text-(--color-secondary)">
+                <span>GST (5%)</span>
+                <span>₹{gstAmount.toFixed(2)}</span>
+              </div>
+              <div className="flex justify-between text-(--color-secondary)">
+                <span>Platform fee</span>
+                <span>₹{platformFee.toFixed(2)}</span>
+              </div>
+              <div className="flex justify-between text-(--color-secondary)">
+                <span>Convenience fee</span>
+                <span>₹{convenienceFee.toFixed(2)}</span>
+              </div>
+              <div className="flex justify-between text-(--color-secondary)">
                 <span>Delivery fee</span>
-                <span className="text-green-600 font-medium">FREE</span>
+                <span className="text-green-600 font-medium">
+                  {deliveryFee === 0 ? "FREE" : `₹${deliveryFee.toFixed(2)}`}
+                </span>
               </div>
               <div className="border-t border-(--color-base-300) my-2" />
               <div className="flex justify-between font-bold text-(--color-base-content) text-base">
                 <span>Total</span>
                 <span className="text-(--color-primary)">
-                  ₹{totalPrice.toFixed(2)}
+                  ₹{grandTotal.toFixed(2)}
                 </span>
               </div>
             </div>

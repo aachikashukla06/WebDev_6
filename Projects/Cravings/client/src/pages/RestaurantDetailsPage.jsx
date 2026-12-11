@@ -94,16 +94,16 @@ const RestaurantDetailsPage = () => {
       {cart && totalItems > 0 && (
         <div className="fixed w-full bottom-5 flex items-center justify-center">
           <div className=" border bg-(--color-primary) text-(--color-primary-content) ps-4 pe-2 py-2 rounded-full w-4xl flex justify-between items-center">
-            <div>Total items : {totalItems}</div>
+              <div>{totalItems} {totalItems === 1 ? "item" : "items"} in cart</div>
 
             <div className="flex items-center gap-2">
-              <div>Total Amount : {totalPrice}</div>
+              <div>Subtotal: ₹{totalPrice.toFixed(2)}</div>
               <span>|</span>
               <button
                 className="bg-(--color-primary-content) text-(--color-primary) p-2 rounded-full"
                 onClick={() => navigate("/cart")}
               >
-                Proceed to checkout
+                View cart & bill
               </button>
             </div>
           </div>

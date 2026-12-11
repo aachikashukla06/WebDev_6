@@ -6,7 +6,7 @@ import {
   UpdateAddress,
   DeleteAddress,
   GetAllOrders
-} from "../controller/customer.controller.js";
+} from "../controllers/customer.controller.js";
 
 const router = express.Router();
 

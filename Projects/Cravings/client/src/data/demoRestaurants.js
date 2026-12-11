@@ -102,6 +102,23 @@ export const DEMO_RESTAURANTS = [
     contactDetails: {},
     socialMediaLinks: [],
   },
+  {
+    _id: "demo-satvik-garden",
+    restaurantName: "Satvik Garden — Pure Veg",
+    description: "A 100% vegetarian kitchen serving fresh Indian comfort food, thalis and desserts.",
+    cuisineTypes: ["Pure Vegetarian", "North Indian", "South Indian"],
+    restaurantType: "veg",
+    isOpen: true,
+    status: "active",
+    averageRating: 4.8,
+    city: "Vidhya Nagar",
+    address: "Lotus Garden Road",
+    servingHours: { openingTime: "10:00", closingTime: "22:30" },
+    restaurantImage: [{ url: foodPhoto("photo-1517248135467-4c7edcad34c4") }],
+    coverImage: { url: foodPhoto("photo-1547592180-85f173990554") },
+    contactDetails: {},
+    socialMediaLinks: [],
+  },
 ];
 
 const menus = {
@@ -129,6 +146,17 @@ const menus = {
     dish("woodfire-margherita", "Margherita Pizza", "Wood-fired crust topped with tomato, mozzarella and basil.", 279, "Pizza", "Vegetarian", foodPhoto("photo-1579751626657-72bc17010498"), { topRated: true, recommended: true }),
     dish("woodfire-pasta", "Creamy Alfredo Pasta", "Penne tossed in a smooth parmesan cream sauce.", 229, "Pasta", "Vegetarian", foodPhoto("photo-1473093295043-cdd812d0e601")),
     dish("woodfire-garlic-bread", "Cheesy Garlic Bread", "Toasted garlic bread with mozzarella and herbs.", 149, "Starter", "Vegetarian", foodPhoto("photo-1573140247632-f8fd74997d5c")),
+  ],
+  "demo-satvik-garden": [
+    dish("satvik-paneer-tikka", "Paneer Tikka", "Chargrilled paneer with peppers, house spices and mint chutney.", 229, "Starters", "Vegetarian", foodPhoto("photo-1599487488170-d11ec9c172f0"), { topRated: true, recommended: true }),
+    dish("satvik-hara-bhara", "Hara Bhara Kebab", "Crispy spinach and green-pea patties with a tangy dip.", 169, "Starters", "Vegetarian", foodPhoto("photo-1601050690597-df0568f70950")),
+    dish("satvik-paneer-makhani", "Paneer Makhani", "Paneer in a gently spiced tomato-butter gravy.", 259, "Main Course", "Vegetarian", foodPhoto("photo-1631452180519-c014fe946bc7"), { topRated: true }),
+    dish("satvik-dal-tadka", "Dal Tadka", "Yellow lentils finished with cumin, garlic and a ghee tempering.", 189, "Main Course", "Vegetarian", foodPhoto("photo-1546833999-b9f581a1996d")),
+    dish("satvik-veg-biryani", "Vegetable Dum Biryani", "Basmati rice layered with seasonal vegetables and aromatic spices.", 219, "Rice & Biryani", "Vegetarian", foodPhoto("photo-1563379091339-03246963d96c"), { recommended: true }),
+    dish("satvik-butter-naan", "Butter Naan", "Soft tandoor-baked flatbread brushed with butter.", 49, "Breads", "Vegetarian", foodPhoto("photo-1601050690117-94f5f6fa8bd7")),
+    dish("satvik-jeera-rice", "Jeera Rice", "Fluffy basmati rice tossed with toasted cumin.", 129, "Rice & Biryani", "Vegetarian", foodPhoto("photo-1516684732162-798a0062be99")),
+    dish("satvik-gulab-jamun", "Gulab Jamun", "Warm milk dumplings soaked in fragrant cardamom syrup.", 89, "Desserts", "Vegetarian", foodPhoto("photo-1666190092159-3c9f2d4d7f63"), { isNew: true }),
+    dish("satvik-masala-chaas", "Masala Chaas", "Chilled, lightly spiced buttermilk with fresh herbs.", 59, "Drinks", "Vegetarian", foodPhoto("photo-1553787499-6f9133860278")),
   ],
 };
 

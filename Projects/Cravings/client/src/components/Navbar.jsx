@@ -5,9 +5,12 @@ import { useAuth } from "../context/AuthContext";
 import { FaPowerOff } from "react-icons/fa";
 import toast from "react-hot-toast";
 import api from "../config/api.config.js";
+import { IoCartOutline } from "react-icons/io5";
+import { useCart } from "../context/CartContext.jsx";
 
 const Navbar = () => {
   const { user, isLogin, role, setUser, setIsLogin, setRole } = useAuth();
+  const { totalItems } = useCart();
   const navigate = useNavigate();
 
   const handleNavigate = () => {
@@ -51,6 +54,20 @@ const Navbar = () => {
           </Link>
         </div>
 
+        <div className="flex items-center gap-2">
+          <button
+            onClick={() => navigate("/cart")}
+            className="relative flex items-center gap-2 rounded-full border border-white/30 px-3 py-2 text-sm font-semibold text-white transition hover:bg-white/10"
+            aria-label={`Open cart, ${totalItems} items`}
+          >
+            <IoCartOutline className="text-xl" />
+            <span className="hidden sm:inline">Cart</span>
+            {totalItems > 0 && (
+              <span className="absolute -right-2 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-white px-1 text-xs font-bold text-(--color-primary)">
+                {totalItems}
+              </span>
+            )}
+          </button>
         {isLogin ? (
           <div className="flex items-center gap-2">
             <button
@@ -94,6 +111,7 @@ const Navbar = () => {
             </Link>
           </div>
         )}
+        </div>
       </div>
     </>
   );

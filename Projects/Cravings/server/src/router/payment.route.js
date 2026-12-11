@@ -3,7 +3,7 @@ import { AuthProtect } from "../middleware/auth.middelware.js";
 import {
   CreateRazorpayOrder,
   VerifyRazorpayPayment,
-} from "../controller/payment.controller.js";
+} from "../controllers/payment.controller.js";
 
 const router = express.Router();
            
