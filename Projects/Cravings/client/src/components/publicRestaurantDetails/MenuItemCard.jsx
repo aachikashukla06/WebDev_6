@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import toast from "react-hot-toast";
 import { MdOutlineRestaurantMenu } from "react-icons/md";
 import { IoCartOutline, IoStar, IoStorefrontOutline } from "react-icons/io5";
@@ -18,6 +18,7 @@ const MenuItemCard = ({ item, restaurantId, restaurantName }) => {
   const [showConflictModal, setShowConflictModal] = useState(false);
 
   const isUnavailable = item.status === "unavailable";
+  const description = item.description || "Freshly prepared with care.";
   const itemCount = getItemQuantity(item._id);
 
   const handleAdd = () => {
@@ -109,11 +110,11 @@ const MenuItemCard = ({ item, restaurantId, restaurantName }) => {
           </div>
           <p
             className="text-xs text-(--color-secondary) line-clamp-2 leading-relaxed"
-            title={item.description.length > 90 ? item.description : false}
+            title={description.length > 90 ? description : undefined}
           >
-            {item.description.length > 90
-              ? item.description.slice(0, 90) + "..."
-              : item.description}
+            {description.length > 90
+              ? description.slice(0, 90) + "..."
+              : description}
           </p>
           <div className="flex items-center justify-between mt-2 pt-2 border-t border-(--color-base-300)">
             <span className="text-[10px] text-(--color-secondary) bg-(--color-base-300) px-1.5 py-0.5 rounded-full">

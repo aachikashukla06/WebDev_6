@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import api from "../config/api.config.js";
 import toast from "react-hot-toast";
@@ -16,7 +16,7 @@ import { useCart } from "../context/CartContext";
 import { DEMO_RESTAURANT_DETAILS } from "../data/demoRestaurants.js";
 
 const RestaurantDetailsPage = () => {
-  const { cart, totalItems, totalPrice, clearCart } = useCart();
+  const { cart, totalItems, totalPrice } = useCart();
   const { restaurantId } = useParams();
   const navigate = useNavigate();
 
